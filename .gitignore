@@ -1,0 +1,7 @@
+.cemotion_cache/
+offline_packages/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
