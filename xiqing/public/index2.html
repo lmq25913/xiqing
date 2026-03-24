@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信访人员综合分计算方法</title>
+    <link rel="stylesheet" href="../src/styles.css">
+    <style>
+        .return-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 8px 12px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+        .return-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <a href="../../index.html" class="return-btn">返回主页</a>
+    <div class="container horizontal-layout">
+        <header>
+            <h1>信访人员综合分计算方法</h1>
+        </header>
+        
+        <div class="horizontal-content">
+            <div class="column introduction-column full-width">
+                <section class="introduction">
+                    <h2>模型概述</h2>
+                    <p>本文档详细阐述了信访人员综合分的计算方法，旨在通过科学、系统的评估模型，客观评估信访人员的风险等级。我们采用多维度、权重化的综合评分机制，全面考虑诉求的各个层面。诉求类型得分：基于数据库中的诉求类型，将信访诉求归类为咨询、建议、热线和投诉四大类。每类诉求根据其风险特征和社会影响程度，被赋予不同的风险权重，从而量化诉求本身的潜在风险。文本长度得分：通过分析数据库中的文本长度，将诉求文本划分为短篇、中篇和长篇三个层次。文本长度往往反映了诉求者表达问题的复杂程度和情绪强度，长度不同，风险评估也相应调整。敏感度得分：利用本地敏感词库对数据库中的文本进行精确匹配和风险识别。敏感词数量和类型是评估风险的关键指标，出现的敏感词越多，得分越低，风险等级越高。这一维度占据最大的权重，充分体现了敏感信息的重要性。情感倾向得分：采用Cemotion中文自然语言处理模型，对文本进行深度情感分析。该模型能够精准捕捉文本的情感微妙之处，返回0-1之间的情感置信度（0代表极度负面，1代表极度正面）。通过情感倾向，我们可以洞察诉求背后的心理状态和潜在风险。聚集度得分：运用先进的余弦相似度算法，对公众诉求进行智能聚类分析。通过计算文本间的相似程度，将诉求划分为低、中、高三个聚集等级。高聚集度意味着可能存在群体性风险，因此在风险评估中占据重要权重。最终的综合风险分数，是通过精确的权重公式，将上述五个维度的得分进行加权计算，确保评估结果客观、全面、精准。</p>
+                </section>
+            </div>
+
+            <div class="column scoring-column">
+                <section class="scoring-method">
+                    <div class="score-category">
+                        <h3>1. 诉求类型得分 (4.941%)</h3>
+                        <table>
+                            <tr>
+                                <th>诉求类型</th>
+                                <th>得分</th>
+                                <th>风险特征</th>
+                            </tr>
+                            <tr>
+                                <td>咨询</td>
+                                <td>0.8</td>
+                                <td>信息获取，风险较低</td>
+                            </tr>
+                            <tr>
+                                <td>建议</td>
+                                <td>0.6</td>
+                                <td>理性表达，建设性</td>
+                            </tr>
+                            <tr>
+                                <td>热线</td>
+                                <td>0.4</td>
+                                <td>即时性强，问题紧急</td>
+                            </tr>
+                            <tr>
+                                <td>投诉</td>
+                                <td>0.2</td>
+                                <td>负面情绪，风险高</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="score-category">
+                        <h3>2. 文本长度得分 (4.941%)</h3>
+                        <table>
+                            <tr>
+                                <th>文本长度</th>
+                                <th>得分</th>
+                                <th>复杂度评估</th>
+                            </tr>
+                            <tr>
+                                <td>短篇</td>
+                                <td>0.9</td>
+                                <td>简洁明了，问题聚焦</td>
+                            </tr>
+                            <tr>
+                                <td>中篇</td>
+                                <td>0.6</td>
+                                <td>较为详细，表达完整</td>
+                            </tr>
+                            <tr>
+                                <td>长篇</td>
+                                <td>0.3</td>
+                                <td>内容冗长，情绪化</td>
+                            </tr>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div class="column sensitivity-column">
+                <section class="scoring-method">
+                    <div class="score-category">
+                        <h3>3. 敏感度得分 (36.989%)</h3>
+                        <table>
+                            <tr>
+                                <th>敏感度</th>
+                                <th>得分</th>
+                                <th>风险预警</th>
+                            </tr>
+                            <tr>
+                                <td>无敏感</td>
+                                <td>0.9</td>
+                                <td>内容平和，无风险</td>
+                            </tr>
+                            <tr>
+                                <td>低敏感</td>
+                                <td>0.6</td>
+                                <td>轻微敏感，可控</td>
+                            </tr>
+                            <tr>
+                                <td>中度敏感</td>
+                                <td>0.3</td>
+                                <td>高度警惕，谨慎处理</td>
+                            </tr>
+                            <tr>
+                                <td>高敏感</td>
+                                <td>0.1</td>
+                                <td>极高风险，重点关注</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="score-category">
+                        <h3>5. 聚集度得分 (29.054%)</h3>
+                        <table>
+                            <tr>
+                                <th>聚集度</th>
+                                <th>得分</th>
+                                <th>风险特征</th>
+                            </tr>
+                            <tr>
+                                <td>低</td>
+                                <td>0.9</td>
+                                <td>诉求独特，无明显集中趋势</td>
+                            </tr>
+                            <tr>
+                                <td>中</td>
+                                <td>0.6</td>
+                                <td>存在一定程度的诉求相似性</td>
+                            </tr>
+                            <tr>
+                                <td>高</td>
+                                <td>0.3</td>
+                                <td>高度相似，群体性风险</td>
+                            </tr>
+                        </table>
+                        <p class="cosine-description">基于余弦相似度算法对公众诉求进行分类</p>
+                    </div>
+                </section>
+            </div>
+
+            <div class="column risk-column">
+                <section class="risk-levels">
+                    <div class="score-category">
+                        <h3>4. 情感倾向得分 (24.075%)</h3>
+                        <p>使用Cemotion模型进行文本情感分析，分值范围为0-1</p>
+                        <div class="emotion-scale">
+                            <div class="scale-indicator negative">负向</div>
+                            <div class="scale-bar">
+                                <div class="scale-marker"></div>
+                            </div>
+                            <div class="scale-indicator positive">正向</div>
+                        </div>
+                        <p class="emotion-description">分数越低表示情感负向，越高表示情感正向</p>
+                    </div>
+
+                    <div class="risk-classification">
+                        <h3>风险等级划分</h3>
+                        <table>
+                            <tr>
+                                <th>风险等级</th>
+                                <th>分数范围</th>
+                                <th>风险描述</th>
+                            </tr>
+                            <tr class="risk-high">
+                                <td>低档位</td>
+                                <td>0.5119 ≤ 数值 ≤ 0.9504</td>
+                                <td>高风险预警</td>
+                            </tr>
+                            <tr class="risk-medium">
+                                <td>中档位</td>
+                                <td>0.9504 < 数值 ≤ 1.1509</td>
+                                <td>中等风险</td>
+                            </tr>
+                            <tr class="risk-low">
+                                <td>高档位</td>
+                                <td>1.1509 < 数值 ≤ 1.5675</td>
+                                <td>低风险</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="calculation-method">
+                        <h3>总分计算公式</h3>
+                        <div class="formula">
+                            <p>总分 = Σ(各维度得分 × 权重)</p>
+                            <ul>
+                                <li>诉求类型：4.941%</li>
+                                <li>文本长度：4.941%</li>
+                                <li>敏感度：36.989%</li>
+                                <li>情感倾向：24.075%</li>
+                                <li>聚集度：29.054%</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="../src/script.js"></script>
+</body>
+</html> 

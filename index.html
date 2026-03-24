@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<!-- 
+ * @fileoverview 西青政法平台数据可视化页面
+ * @description 此页面用于展示西青政法平台的各项数据统计和可视化图表
+ * @author Unknown
+ * @version 1.0
+ * 
+ * 页面布局说明：
+ * 1. 整体采用三栏布局，左中右分别展示不同类型的数据
+ * 2. 每个数据模块都包含在class="boxall"的div中
+ * 3. 所有图表使用ECharts库进行渲染
+ * 4. 动态数据通过后端API获取并实时更新
+-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>个人极端风险预警模型</title>
+
+    <!-- 网站图标 -->
+    <link rel="shortcut icon" href="lol.ico" type="image/x-icon">
+
+    <!-- 引入外部依赖库 -->
+    <!-- jQuery库 - 用于DOM操作和AJAX请求 -->
+    <script type="text/javascript" src="js/jquery.js"></script>
+    <!-- ECharts库 - 用于数据可视化图表展示 -->
+    <script type="text/javascript" src="js/echarts.min.js"></script>
+    <!-- API接口文件 - 包含后端接口调用 -->
+    <script type="text/javascript" src="js/api.js"></script>
+    <!-- 自定义JS文件 - 包含页面主要业务逻辑 -->
+    <script type="text/javascript" src="js/js.js"></script>
+    <!-- jQuery滚动插件 - 用于文本滚动效果 -->
+    <script type="text/javascript" src="js/jquery.liMarquee.js"></script>
+    <!-- jQuery选择插件 - 用于级联选择功能 -->
+    <script type="text/javascript" src="js/jquery.cxselect.min.js"></script>
+    <!-- 引入自定义样式表 -->
+    <link rel="stylesheet" href="css/comon0.css">
+</head>
+
+<body>
+    <!-- 页面主容器 - 设置深蓝色背景和背景图案 -->
+    <div style="background:#000d4a url(img/bg.png) center top;">
+        <!-- 加载动画区域 - 页面数据加载时显示 -->
+        <div class="loading">
+            <div class="loadbox"> <img src="img/loading.gif"> 页面加载中... </div>
+        </div>
+
+        <!-- 背景装饰元素 - 用于增加视觉效果 -->
+        <div class="back"></div>
+
+        <!-- 页面头部区域 - 显示时间和标题 -->
+        <div class="head">
+            <!-- 实时时间显示区域 - 自动更新当前时间 -->
+            <div class="weather"><span id="showTime"></span></div>
+            <h1>个人极端风险预警模型</h1>
+            <!-- 添加综合分说明按钮 -->
+            <a href="xiqing/public/index2.html" class="explanation-btn">综合分说明</a>
+        </div>
+
+        <!-- 实时时间显示脚本 -->
+        <script>
+            /**
+             * @description 实时时间显示功能
+             * @type {number|null} - 存储定时器ID
+             */
+            var t = null;
+            t = setTimeout(time, 1000); // 初始化定时器，1秒后开始执行
+
+            /**
+             * @description 更新时间的函数 - 每秒更新一次显示的时间
+             * @returns {void}
+             * @updates DOM - 更新id为showTime的元素内容
+             */
+            function time() {
+                clearTimeout(t); // 清除之前的定时器
+                dt = new Date();
+                // 获取年月日时分秒
+                var y = dt.getFullYear();
+                var mt = dt.getMonth() + 1;
+                var day = dt.getDate();
+                var h = dt.getHours();
+                var m = dt.getMinutes();
+                var s = dt.getSeconds();
+                // 更新时间显示
+                document.getElementById("showTime").innerHTML = y + "年" + mt + "月" + day + "日" + h + "时" + m + "分" + s + "秒";
+                t = setTimeout(time, 1000); // 设置新的定时器，实现循环
+            }
+        </script>
+
+        <style>
+            .head {
+                position: relative;
+            }
+
+            .explanation-btn {
+                position: absolute;
+                top: 35%;
+                left: 10px;
+                transform: translateY(-50%);
+                padding: 10px 15px;
+                /* 增加内边距 */
+                background-color: #007bff;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                /* 增大圆角 */
+                cursor: pointer;
+                text-decoration: none;
+                font-size: 14px;
+                /* 增大字体 */
+                font-weight: bold;
+                /* 加粗字体 */
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+                /* 添加阴影 */
+                transition: all 0.3s ease;
+                /* 添加过渡效果 */
+                z-index: 1000;
+            }
+
+            .explanation-btn:hover {
+                background-color: #0056b3;
+                transform: translateY(-50%) scale(1.05);
+                /* 添加轻微放大效果 */
+            }
+        </style>
+
+        <!-- 主要内容区域 - 三栏布局 -->
+        <div class="mainbox">
+            <ul class="clearfix">
+                <!-- 左侧面板 - 精神障碍相关数据 -->
+                <li>
+
+                    <!-- 中风险信访人员预警模块
+                         展示分数在0.9504到1.1509之间的信访人员信息
+                         使用动态加载和滚动列表展示
+                         数据来源：后端API的中风险数据 -->
+                    <div class="boxall middle-risk-warning" style="height:300px;">
+                        <div class="alltitle middle-risk-title">中风险信访人员预警</div>
+                        <div class="navboxall">
+                            <!-- 表头定义，包括姓名、电话、信访内容和综合分 -->
+                            <div class="mental-health-wraptit">
+                                <span>姓名</span>
+                                <span>电话</span>
+                                <span>信访内容</span>
+                                <span>综合分</span>
+                            </div>
+                            <!-- 数据列表容器 - 使用JavaScript动态填充 -->
+                            <div class="mental-health-wrap">
+                                <ul id="patientList">
+                                    <!-- 中风险信访人员数据将通过JavaScript动态加载 
+                                             数据结构：{name, phone, content, comprehensiveScore} -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 精神障碍患者诊断统计图表 
+                         使用ECharts绘制，数据来源：后端API
+                         id: echart5 用于图表初始化 -->
+                    <div class="boxall" style="height:300px;">
+                        <div class="alltitle">精神障碍患者诊断统计</div>
+                        <div class="navboxall" id="echart4"></div>
+                    </div>
+
+
+                    <!-- 监护人关系分布图表
+                         使用ECharts饼图展示监护人与患者的关系分布
+                         id: echart1 用于图表初始化 -->
+                    <div class="boxall" style="height:320px;">
+                        <div class="alltitle">监护人与精神病患者的关系分布图</div>
+                        <div class="navboxall" id="guardianRelationshipChart"></div>
+                    </div>
+                </li>
+
+                <!-- 中间面板 - 统计指标和趋势图表 -->
+                <li>
+                    <!-- 高风险信访人员预警模块
+                         展示分数在0.5119到0.9504之间的信访人员信息
+                         使用ECharts折线图展示月度趋势
+                         数据来源：后端API的高风险数据 -->
+                    <div class="boxall high-risk-warning" style="height:300px; ">
+                        <div class="alltitle high-risk-title">高风险信访人员预警</div>
+                        <div class="navboxall">
+                            <!-- 表头定义，包括姓名、电话、信访内容和综合分 -->
+                            <div class="petition-warning-wraptit">
+                                <span>姓名</span>
+                                <span>电话</span>
+                                <span>信访内容</span>
+                                <span>综合分</span>
+                            </div>
+                            <!-- 数据列表容器 - 使用JavaScript动态填充 -->
+                            <div class="petition-warning-wrap">
+                                <ul id="petitionWarningList">
+                                    <!-- 高风险信访人员数据将通过JavaScript动态加载 
+                                         数据结构：{name, phone, content, comprehensiveScore} -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 最近七天信访形式统计图表
+                         使用ECharts柱状图展示一周数据
+                         id: echart3 用于图表初始化 -->
+                    <div class="boxall" style="height:300px">
+                        <div class="alltitle">最近七天信访形式统计</div>
+                        <div class="navboxall" id="echart2"></div>
+                    </div>
+
+                    <!-- 数据指标展示区域 - 显示关键统计数据 -->
+                    <div class="boxall" style="height:320px">
+                        <div class="clearfix navboxall" style="height: 100%">
+                            <!-- 左侧指标组 - 人数和性别统计 -->
+                            <div class="pulll_left zhibiao">
+                                <!-- 总人数指标 -->
+                                <div class="zb1"><span>三失一偏<br>总人数</span>
+                                    <div id="zb1"></div>
+                                </div>
+                                <!-- 性别比例指标 -->
+                                <div class="zb2"><span>男性<br>占比</span>
+                                    <div id="zb2"></div>
+                                </div>
+                                <div class="zb3"><span>女性<br>占比</span>
+                                    <div id="zb3"></div>
+                                </div>
+                            </div>
+                            <!-- 右侧指标组 - 年龄分布统计 -->
+                            <div class="pulll_right zhibiao">
+                                <!-- 年龄段分布指标 -->
+                                <div class="zb6"><span>60岁以上<br>占比</span>
+                                    <div id="zb6"></div>
+                                </div>
+                                <div class="zb5"><span>40-60岁<br>占比</span>
+                                    <div id="zb5"></div>
+                                </div>
+                                <div class="zb4"><span>40岁以下<br>占比</span>
+                                    <div id="zb4"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- 右侧面板 - 实时信息和人员列表 -->
+                <li>
+                    <!-- 低风险信访人员预警模块
+                         展示分数在1.1509到1.5675之间的信访人员信息
+                         使用动态加载和滚动列表展示
+                         数据来源：后端API的低风险数据 -->
+                    <div class="boxall low-risk-warning" style="height:300px; ">
+                        <div class="alltitle low-risk-title">低风险信访人员预警</div>
+                        <div class="navboxall">
+                            <!-- 表头定义，包括姓名、电话、信访内容和综合分 -->
+                            <div class="wraptit">
+                                <span>姓名</span>
+                                <span>电话</span>
+                                <span>信访内容</span>
+                                <span>综合分</span>
+                            </div>
+                            <!-- 数据列表容器 - 使用滚动效果动态填充 -->
+                            <div class="wrap sanshi-wrap">
+                                <ul id="sanshiPeopleList">
+                                    <!-- 低风险信访人员数据将通过JavaScript动态加载
+                                         数据结构：{name, phone, content, comprehensiveScore} -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 最新非警矛盾信息表格
+                         实时更新的矛盾事件列表 -->
+                    <div class="boxall" style="height: 300px">
+                        <div class="alltitle">最新非警矛盾信息</div>
+                        <div class="navboxall">
+                            <table class="table1" width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tbody>
+                                    <tr>
+                                        <th scope="col" class="toptop">序号</th>
+                                        <th scope="col">报警时间</th>
+                                        <th scope="col">报警电话</th>
+                                        <th scope="col">报警类别</th>
+                                    </tr>
+                                <tbody id="conflictList">
+                                    <!-- 矛盾数据将通过JavaScript动态加载
+                                                 数据结构：{id, time, phone, category} -->
+                                </tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 各类人员统计分布图表
+                         使用ECharts饼图展示人员类别分布
+                         id: echart2 用于图表初始化 -->
+                    <div class="boxall" style="height:320px">
+                        <div class="alltitle">各类人员统计分布</div>
+                        <div class="navboxall" id="echart1"></div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 初始化滚动效果脚本 -->
+    <script>
+        /**
+         * @description 页面加载完成后初始化滚动效果
+         * @requires jQuery
+         * @requires jquery.liMarquee
+         * @event DOMContentLoaded
+         */
+        $(function () {
+            // 初始化三失一偏人员列表的滚动效果
+            $('.sanshi-wrap').liMarquee({
+                direction: 'up',    // 向上滚动方向
+                runshort: false,    // 内容不足时不滚动
+                scrollamount: 20    // 滚动速度（像素/秒）
+            });
+
+            // 初始化精神障碍患者列表的滚动效果
+            $('.mental-wrap').liMarquee({
+                direction: 'up',    // 向上滚动方向
+                runshort: false,    // 内容不足时不滚动
+                scrollamount: 20    // 滚动速度（像素/秒）
+            });
+        });
+    </script>
+
+</body>
+
+</html>

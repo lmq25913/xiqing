@@ -1,0 +1,220 @@
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;  /* 设置全局字体，优先使用微软雅黑 */
+    line-height: 1.6;  /* 设置行高，增加可读性 */
+    color: #333;  /* 设置默认文字颜色 */
+    background-color: #f0f2f5;  /* 设置全局背景颜色 */
+    margin: 0;  /* 移除默认外边距 */
+    padding: 0;  /* 移除默认内边距 */
+    overflow-x: hidden;  /* 隐藏水平滚动条 */
+}
+
+.container {
+    width: 100vw;  /* 容器宽度占满整个视窗 */
+    height: 100vh;  /* 容器高度占满整个视窗 */
+    margin: 0;  /* 移除外边距 */
+    padding: 20px;  /* 添加内边距 */
+    box-sizing: border-box;  /* 边距计算包含内边距和边框 */
+    display: flex;  /* 使用弹性盒布局 */
+    flex-direction: column;  /* 垂直排列子元素 */
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);  /* 渐变背景 */
+}
+
+header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: #2c3e50;
+    font-size: 2em;
+    font-weight: 700;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 5px;
+    margin-top: -15px;
+    display: inline-block;
+}
+
+.horizontal-content {
+    display: flex;  /* 使用弹性盒布局 */
+    flex-wrap: wrap;  /* 允许子元素换行 */
+    justify-content: space-between;  /* 子元素之间均匀分布 */
+    height: calc(100% - 80px);  /* 高度自适应，减去80像素 */
+    gap: 10px;  /* 从10px增加到20px */
+}
+
+.column {
+    flex: 1;  /* 子元素均匀分配剩余空间 */
+    background-color: white;  /* 白色背景 */
+    border-radius: 10px;  /* 圆角 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  /* 轻微阴影效果 */
+    padding: 10px;  /* 从15px减小到10px */
+    overflow-y: auto;  /* 垂直方向可滚动 */
+    transition: all 0.3s ease;  /* 过渡动画 */
+}
+
+.column:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.introduction-column {
+    flex: 0.4;  /* 保持不变 */
+}
+
+.scoring-column, .sensitivity-column, .risk-column {
+    flex: 0.8;  /* 调整为0.8，与左侧保持一致 */
+}
+
+.introduction {
+    text-align: justify;  /* 两端对齐文本 */
+}
+
+.model-highlights {
+    display: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #e0e0e0;
+    padding: 10px;
+    text-align: left;
+    transition: background-color 0.3s ease;
+}
+
+th {
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tr:hover {
+    background-color: #e6f2ff;
+}
+
+.emotion-scale {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.scale-indicator {
+    font-weight: bold;
+    color: #666;
+}
+
+.negative {
+    color: #e74c3c;
+}
+
+.positive {
+    color: #2ecc71;
+}
+
+.scale-bar {
+    flex-grow: 1;
+    height: 10px;
+    background: linear-gradient(to right, #e74c3c, #2ecc71);
+    margin: 0 15px;
+    border-radius: 5px;
+    position: relative;
+}
+
+.scale-marker {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border: 2px solid #3498db;
+    border-radius: 50%;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.emotion-description {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+}
+
+.risk-classification table {
+    margin-bottom: 20px;
+}
+
+.risk-high {
+    background-color: #ffebee;
+}
+
+.risk-medium {
+    background-color: #fff3e0;
+}
+
+.risk-low {
+    background-color: #e8f5e9;
+}
+
+.calculation-method {
+    background-color: #f1f8ff;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.formula p {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.formula ul {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    justify-content: space-around;
+    background-color: #e6f2ff;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.formula ul li {
+    color: #2980b9;
+}
+
+.full-width {
+    grid-column: 1 / -1;  /* 在网格布局中，跨越所有列（从第一列到最后一列） */
+    width: 99%;  /* 宽度设置为98%，留出少量边距 */
+    flex: 0 0 auto;  /* 不允许元素增大或缩小，大小由内容决定 */
+    margin-bottom: 10px;  /* 底部添加20像素外边距，与其他元素隔开 */
+}
+
+.cosine-description {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* 媒体查询：小屏幕适配 */
+@media screen and (max-width: 1024px) {
+    .full-width {
+        flex-basis: 100%;  /* 小屏幕上占满宽度 */
+    }
+    
+    .horizontal-content {
+        flex-direction: column;  /* 垂直排列 */
+        height: auto;  /* 高度自适应 */
+        overflow-y: visible;  /* 垂直方向可见 */
+    }
+    
+    .column {
+        flex: none;  /* 不使用flex布局 */
+        margin-bottom: 10px;  /* 底部间距 */
+    }
+} 
